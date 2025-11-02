@@ -16,15 +16,13 @@ A robust data pipeline built with Metaflow to monitor Azure Blob Storage for new
 ## Prerequisites
 
 - Python 3.8+
-- Azure Storage Account with Blob Container
-- Azure Storage connection string or credentials
 
 ## Installation
 
 1. Clone this repository:
 ```bash
 git clone <repository-url>
-cd challenge
+cd challenge_data_engineer
 ```
 
 2. Create a virtual environment:
@@ -36,13 +34,6 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 3. Install dependencies:
 ```bash
 pip install -r requirements.txt
-```
-
-## Configuration
-
-1. Set up environment variable for Azure connection:
-```bash
-export AZURE_STORAGE_CONNECTION_STRING="your-connection-string-here"
 ```
 
 ## Usage
@@ -79,36 +70,13 @@ The pipeline generates:
 
 ## Monitoring
 
-View pipeline runs:
-```bash
-python flow.py runs
-```
-
-View a specific run:
-```bash
-python flow.py runs show <run-id>
-```
-
 Access Metaflow UI:
 ```bash
-python flow.py ui
+python flow.py run --with card
+python flow.py card server
 ```
 
-## Troubleshooting
-
-### Authentication Errors
-- Verify `AZURE_STORAGE_CONNECTION_STRING` is set correctly
-- Ensure connection string has proper permissions (read/list)
-
-### Missing Files
-- Check Azure container structure matches expected patterns
-- Verify blob naming conventions (`scene_*`, `cad_*`, `trajectory_*`)
-- Review statistics in dataset manifest for missing file details
-
-### First Run Issues
-- Initial run processes ALL `scene_*` files found
-- Subsequent runs only process new files
-- To reprocess, delete `.metaflow/` directory or clear processed scenes artifact
+And then open browser on [http://localhost:8324](http://localhost:8324)
 
 ## Development
 
@@ -126,12 +94,6 @@ Enable verbose logging:
 python flow.py run --log-level DEBUG
 ```
 
-Inspect artifacts from a specific step:
-```bash
-python flow.py runs show <run-id> :<step-name> | grep <artifact-name>
-```
-
 ## License
 
-[Your License Here]
-
+Apache 2.0
