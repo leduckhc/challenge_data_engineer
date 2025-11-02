@@ -1,0 +1,13 @@
+__pycache__/
+.scene_cache.json
+statistics.json
+.DS_Store
+.vscode/
+.idea/
+.pytest_cache/
+.pytest_cache/
+.ruff_cache/
+.metaflow/
+.venv/
+venv/
+metaflow_card_cache/
