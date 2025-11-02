@@ -201,6 +201,7 @@ As outlined in [RESEARCH.md](RESEARCH.md), the preferred approach combines multi
 - [RESEARCH.md](RESEARCH.md) - Framework comparison: DVC, MLflow, Metaflow, Dagster
 - [QUICKSTART.md](QUICKSTART.md) - Quick start guide and setup instructions
 - [FLOW_DAG.md](FLOW_DAG.md) - Detailed pipeline DAG diagram and flow structure
+- [BONUS_DESIGN.md](BONUS_DESIGN.md) - Solution to the bonus part
 
 ---
 
