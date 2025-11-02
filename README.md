@@ -1,5 +1,7 @@
 # Scene Processing Pipeline Architecture
 
+### [!!! SOLUTION TO THE BONUS DESIGN PART ML PIPELINE EXTENSION IS HERE !!!](BONUS_DESING.md)
+
 ## Overview
 
 This document describes the high-level system architecture for the RoboTwin scene processing pipeline. The pipeline monitors Azure Blob Storage for new or modified scene files and processes them through a Metaflow-based data pipeline.
@@ -141,7 +143,7 @@ This document describes the high-level system architecture for the RoboTwin scen
 - Stateless steps for easier distribution
 - Checkpointing to avoid full recomputation
 
-### Data/Model Versioning
+### Data and Model Versioning
 
 Two approaches are considered for data and model versioning:
 

@@ -97,7 +97,7 @@ class SceneProcessingFlow(FlowSpec):
         )
         self.cache.save_scene_cache()
 
-        self.next(self.generate_statistics, self.prepare_output_dataset)
+        self.next(self.generate_statistics, self.build_dataset)
 
     @step
     def generate_statistics(self):
@@ -128,22 +128,9 @@ class SceneProcessingFlow(FlowSpec):
         self.next(self.join_results)
 
     @step
-    def prepare_output_dataset(self):
-        """Prepare output dataset based on user selection."""
+    def build_dataset(self):
+        """Prepare output dataset."""
         # TODO: Implement dataset writer
-        pointcloud_data = [
-            scene_data["pointcloud_data"] for scene_data in self.scene_data_list
-        ]
-        cad_data = [scene_data["cad_data"] for scene_data in self.scene_data_list]
-        trajectory_data = [
-            scene_data["trajectory_data"] for scene_data in self.scene_data_list
-        ]
-        scene_ids = [scene_data["scene_id"] for scene_data in self.scene_data_list]
-
-        # TODO: Create dataset_writer and write datasets
-        # self.dataset_writer.write_pointcloud_and_trajectory_dataset(pointcloud_data, trajectory_data, scene_ids)
-        # self.dataset_writer.write_cad_and_trajectory_dataset(cad_data, trajectory_data, scene_ids)
-
         self.dataset_manifest = "output/manifest.json"
 
         self.next(self.join_results)
